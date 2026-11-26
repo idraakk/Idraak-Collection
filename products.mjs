@@ -39,10 +39,10 @@ export const products = [
     platform: 'Chrome extension',
     headline: 'Stay with the lecture.',
     description: 'Save study notes with a keyboard shortcut while watching a YouTube lecture, without switching tabs or apps.',
-    introduction: 'Save the slide, diagram, or equation straight from the video and skip copying it into a notebook. Add a note or recall question on the same screen, then revisit it in your library.',
+    introduction: 'Save the slide, diagram, or equation straight from the video and skip copying it into a notebook. Type or dictate a study note on the same screen, then revisit it in your library.',
     icon: 'icon.png',
     screenshotLayout: 'desktop',
-    extensionZip: 'ScreenNotes-1.5.2.zip',
+    extensionZip: 'ScreenNotes-1.7.0.zip',
     preview: ['capture', 'lecture-map', 'review'],
     screenshots: [
       ['capture', 'Capture a frame', 'ScreenNotes capture editor with a video frame, crop handles, and a study note field', 1200, 900],
@@ -53,12 +53,13 @@ export const products = [
       ['review', 'Full-screen review', 'A saved lecture screenshot open beside its notes and annotation tools', 1440, 900],
     ],
     features: [
-      ['Capture without leaving YouTube', 'With the lecture tab focused, press Shift+S to capture the full frame or Shift+U to crop an area. Add a topic, tags, or a note and save it right there.'],
+      ['Capture without leaving YouTube', 'With the lecture tab focused, press Shift+S to capture the full frame or Shift+U to crop an area. Add a topic, tags, or a note and save it right there. Built-in Whisper can turn speech into headings and nested points offline.'],
       ['Find it by playlist, topic, or chapter', 'Browse video folders in playback order, use the lecture map to filter captures, or open YouTube at the original timestamp.'],
       ['Review with active recall', 'Add questions to captures and reveal the answers in a full-screen study session. Mark up screenshots or revisit earlier versions as the lecture board changes.'],
     ],
     privacy: [
       ['Your notes stay in Chrome', 'Screenshots, study notes, and labels are stored locally in your browser. ScreenNotes has no account or cloud sync. You can export a backup yourself.'],
+      ['How dictation handles audio', 'Built-in Whisper processes microphone audio on your device and discards the recording. If you choose the optional Chrome dictation mode, the browser may send audio to its speech recognition service.'],
       ['YouTube supplies lecture details', 'ScreenNotes reads the YouTube page when you capture a frame. It also requests thumbnails and public chapter information from YouTube to display in your library. It does not send your saved screenshots or notes to YouTube.'],
     ],
   },
