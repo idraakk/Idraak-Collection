@@ -42,7 +42,7 @@ export const products = [
     introduction: 'Save the slide, diagram, or equation straight from the video and skip copying it into a notebook. Add a note or recall question on the same screen, then revisit it in your library.',
     icon: 'icon.png',
     screenshotLayout: 'desktop',
-    extensionZip: 'ScreenNotes-1.5.1.zip',
+    extensionZip: 'ScreenNotes-1.5.2.zip',
     preview: ['capture', 'lecture-map', 'review'],
     screenshots: [
       ['capture', 'Capture a frame', 'ScreenNotes capture editor with a video frame, crop handles, and a study note field', 1200, 900],
