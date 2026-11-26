@@ -240,3 +240,26 @@ html[data-page="collection"]::view-transition-new(root) { animation-name:collect
  .plate-desktop{min-height:clamp(245px,60vw,410px)}
  .plate-desktop .phone{width:min(63%,410px)}
 }
+
+.install-link{border:0;background:none;padding:2px 0;color:#553746;font-family:Manrope,sans-serif;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.install-link:hover{color:#251820;text-decoration-thickness:2px}
+.install-dialog{width:min(590px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 24px 65px #12201954}
+.install-dialog::backdrop{background:#122019b0}
+html:has(.install-dialog:modal){overflow:hidden}
+.install-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px clamp(16px,4vw,30px);background:#eedee4;color:#251820}
+.install-header h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.05em}
+.install-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid #bfa5b4;border-radius:50%;background:transparent}
+.install-close:hover{background:#e5cdd9}
+.install-steps{margin:0;padding:8px clamp(16px,4vw,30px) 8px clamp(38px,7vw,56px)}
+.install-steps li{padding:12px 0 12px 4px}
+.install-steps li+li{border-top:1px solid var(--line)}
+.install-steps li::marker{color:#3e664e;font-family:Manrope,sans-serif;font-weight:800}
+.install-steps p{margin:4px 0 0;color:var(--muted);line-height:1.5}
+.install-steps code,.install-steps kbd{background:#e9ecdc;color:#20372b;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.install-footer{border-top:1px solid var(--line);padding:14px clamp(16px,4vw,30px) 17px}
+.install-footer .button svg{width:18px;height:18px}
+
+@media(max-width:480px){
+ .install-steps{font-size:15px}
+ .install-steps li{padding-block:9px}
+}

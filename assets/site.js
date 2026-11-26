@@ -135,3 +135,10 @@ if (rail && viewer) {
   });
   viewer.addEventListener('close', () => trigger?.focus({ preventScroll: true }));
 }
+
+const installDialog = document.querySelector('#install-dialog');
+if (installDialog) {
+  const trigger = document.querySelector('[aria-controls="install-dialog"]');
+  trigger.addEventListener('click', () => installDialog.showModal());
+  installDialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+}

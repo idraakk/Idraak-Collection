@@ -43,7 +43,6 @@ export const products = [
     icon: 'icon.png',
     screenshotLayout: 'desktop',
     extensionZip: 'ScreenNotes-1.5.1.zip',
-    installGuide: 'https://github.com/idraakk/ScreenNotes#install-in-chrome',
     preview: ['capture', 'lecture-map', 'review'],
     screenshots: [
       ['capture', 'Capture a frame', 'ScreenNotes capture editor with a video frame, crop handles, and a study note field', 1200, 900],
