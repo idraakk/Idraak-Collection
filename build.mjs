@@ -9,8 +9,8 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (character) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const arrow = '<span aria-hidden="true">↗</span>';
 const picture = (product, shot, prefix = '', eager = false) =>
-  '<img src="' + prefix + 'assets/' + product.slug + '/' + shot[0] + '.jpg" width="720" height="1600" alt="' + escape(shot[2]) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
-const icon = (product, prefix = '') => '<img class="app-icon" src="' + prefix + 'assets/' + product.slug + '/icon.svg" width="44" height="44" alt="">';
+  '<img src="' + prefix + 'assets/' + product.slug + '/' + shot[0] + '.jpg" width="' + (shot[3] ?? 720) + '" height="' + (shot[4] ?? 1600) + '" alt="' + escape(shot[2]) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
+const icon = (product, prefix = '') => '<img class="app-icon" src="' + prefix + 'assets/' + product.slug + '/' + (product.icon ?? 'icon.svg') + '" width="44" height="44" alt="">';
 const symbols = {
   back: 'M19 12H5m7 7-7-7 7-7',
   left: 'm15 18-6-6 6-6',
@@ -19,7 +19,7 @@ const symbols = {
   download: 'M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4',
 };
 const svg = (name) => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + symbols[name] + '"/></svg>';
-const plate = (product, prefix = '') => '<div class="plate" aria-hidden="true">' +
+const plate = (product, prefix = '') => '<div class="plate' + (product.screenshotLayout === 'desktop' ? ' plate-desktop' : '') + '" aria-hidden="true">' +
   (product.preview?.map((id) => product.screenshots.find(([file]) => file === id)) ?? product.screenshots.slice(0, 3)).map((shot) => '<div class="phone">' + picture(product, shot, prefix, true) + '</div>').join('') +
   '</div>';
 
@@ -47,14 +47,17 @@ function productPage(product) {
     ? 'href="' + escape(product.downloadUrl) + '"'
     : product.apk
       ? 'href="' + downloadPath + product.apk + '" download'
-      : product.accessUrl ? 'href="' + escape(product.accessUrl) + '"' : '';
+      : product.extensionZip
+        ? 'href="' + downloadPath + escape(product.extensionZip) + '" download'
+        : product.accessUrl ? 'href="' + escape(product.accessUrl) + '"' : '';
+  const downloadNote = product.apk ? 'apk-download-note' : product.extensionZip ? 'extension-download-note' : '';
   const images = product.screenshots.map((shot) =>
     '<figure><button type="button" class="shot" data-caption="' + escape(shot[1]) + '" aria-label="Enlarge ' + escape(shot[1]) + '">' +
     picture(product, shot, prefix) + '</button><figcaption>' + escape(shot[1]) + '</figcaption></figure>').join('');
   return shell({ title: product.name + ' · Idraak’s collection', description: product.description, prefix, page: 'product', body:
-    '<main id="main" class="wrap product"><a href="../index.html#collection" class="back">' + svg('back') + ' Collection</a><section class="product-hero"><div class="product-copy"><div class="product-meta">' + icon(product, prefix) + '<span>' + escape(product.name) + ' / ' + escape(product.platform) + '</span></div><h1>' + escape(product.headline) + '</h1><p>' + escape(product.description) + '</p><p>' + escape(product.introduction) + '</p>' + (access ? '<div class="product-download"><div class="product-actions"><a class="button" ' + access + (product.apk ? ' aria-describedby="apk-download-note"' : '') + '>Get ' + escape(product.name) + ' ' + svg('download') + '</a>' + (product.browserPreview ? '<a class="button preview-button" target="_blank" rel="noopener" href="' + escape(product.browserPreview) + '">Preview in your browser ' + arrow + '</a>' : '') + '</div>' + (product.apk ? '<p class="apk-download-note" id="apk-download-note">Your browser may show a warning when downloading an Android APK.' + (product.androidSource ? ' <a href="' + downloadPath + escape(product.androidSource) + '" download>Corresponding source</a>' : '') + '</p>' : '') + '</div>' : '') + '</div>' + plate(product, prefix) + '</section>' +
+    '<main id="main" class="wrap product"><a href="../index.html#collection" class="back">' + svg('back') + ' Collection</a><section class="product-hero"><div class="product-copy"><div class="product-meta">' + icon(product, prefix) + '<span>' + escape(product.name) + ' / ' + escape(product.platform) + '</span></div><h1>' + escape(product.headline) + '</h1><p>' + escape(product.description) + '</p><p>' + escape(product.introduction) + '</p>' + (access ? '<div class="product-download"><div class="product-actions"><a class="button" ' + access + (downloadNote ? ' aria-describedby="' + downloadNote + '"' : '') + '>Get ' + escape(product.name) + ' ' + svg('download') + '</a>' + (product.browserPreview ? '<a class="button preview-button" target="_blank" rel="noopener" href="' + escape(product.browserPreview) + '">Preview in your browser ' + arrow + '</a>' : '') + '</div>' + (product.apk ? '<p class="apk-download-note" id="apk-download-note">Your browser may show a warning when downloading an Android APK.' + (product.androidSource ? ' <a href="' + downloadPath + escape(product.androidSource) + '" download>Corresponding source</a>' : '') + '</p>' : product.extensionZip ? '<p class="apk-download-note" id="extension-download-note">Unzip the download and load it through Chrome’s Extensions page in Developer mode. <a href="' + escape(product.installGuide) + '">Installation instructions</a></p>' : '') + '</div>' : '') + '</div>' + plate(product, prefix) + '</section>' +
     '<nav class="product-index" aria-label="On this page"><a href="#screens-title">Screenshots ↓</a><a href="#features-title">Features ↓</a><a href="#privacy-title">Privacy ↓</a></nav>' +
-    '<section class="product-section" aria-labelledby="screens-title"><div class="section-line"><h2 id="screens-title">Screenshots</h2><div class="rail-controls"><button type="button" data-scroll="-1" aria-label="Previous screenshots">' + svg('left') + '</button><button type="button" data-scroll="1" aria-label="Next screenshots">' + svg('right') + '</button></div></div><div class="screens" tabindex="0" aria-label="Screenshots">' + images + '</div></section>' +
+    '<section class="product-section" aria-labelledby="screens-title"><div class="section-line"><h2 id="screens-title">Screenshots</h2><div class="rail-controls"><button type="button" data-scroll="-1" aria-label="Previous screenshots">' + svg('left') + '</button><button type="button" data-scroll="1" aria-label="Next screenshots">' + svg('right') + '</button></div></div><div class="screens' + (product.screenshotLayout === 'desktop' ? ' screens-desktop' : '') + '" tabindex="0" aria-label="Screenshots">' + images + '</div></section>' +
     '<section class="product-section" aria-labelledby="features-title"><div class="section-line"><h2 id="features-title">What you can do</h2></div><div class="features">' +
     product.features.map(([title, copy]) => '<article><h3>' + escape(title) + '</h3><p>' + escape(copy) + '</p></article>').join('') + '</div></section>' +
     '<section class="product-section privacy" aria-labelledby="privacy-title"><div class="section-line"><h2 id="privacy-title">Privacy &amp; security</h2></div>' +
@@ -72,17 +75,17 @@ for (const product of products) {
     if (!/^[\w.-]+\.apk$/.test(filename)) throw new Error('Invalid download filename.');
     await readFile(new URL('./assets/' + product.slug + '/downloads/' + filename, import.meta.url));
   }
-  for (const url of [product.accessUrl, product.downloadUrl].filter(Boolean)) {
+  for (const url of [product.accessUrl, product.downloadUrl, product.installGuide].filter(Boolean)) {
     if (new URL(url).protocol !== 'https:') throw new Error('Use an HTTPS access or download URL.');
   }
-  if (product.androidSource) {
-    if (!/^[\w.-]+\.zip$/.test(product.androidSource)) throw new Error('Invalid source archive filename.');
-    await readFile(new URL('./assets/' + product.slug + '/downloads/' + product.androidSource, import.meta.url));
+  for (const filename of [product.androidSource, product.extensionZip].filter(Boolean)) {
+    if (!/^[\w.-]+\.zip$/.test(filename)) throw new Error('Invalid archive filename.');
+    await readFile(new URL('./assets/' + product.slug + '/downloads/' + filename, import.meta.url));
   }
 
   if (product.preview?.some((id) => !product.screenshots.some(([file]) => file === id))) throw new Error('Unknown preview screenshot.');
   if (product.screenshots.length < 3) throw new Error('Provide at least three screenshots.');
-  await readFile(new URL('./assets/' + product.slug + '/icon.svg', import.meta.url));
+  await readFile(new URL('./assets/' + product.slug + '/' + (product.icon ?? 'icon.svg'), import.meta.url));
   for (const [file] of product.screenshots) {
     if (!/^[a-z0-9-]+$/.test(file)) throw new Error('Invalid screenshot filename.');
     await readFile(new URL('./assets/' + product.slug + '/' + file + '.jpg', import.meta.url));

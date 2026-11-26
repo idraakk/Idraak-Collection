@@ -227,3 +227,16 @@ html[data-page="collection"]::view-transition-new(root) { animation-name:collect
  .product-actions:has(.preview-button) .button{justify-content:center;min-width:0;padding:9px 7px;gap:5px;text-align:center;font-size:14px;line-height:1.25}
  .product-actions:has(.preview-button) .button svg{flex:none;width:15px;height:15px}
 }
+
+/* Desktop product screenshots use the same collage and gallery at their native shape. */
+.plate-desktop .phone{width:67%;border-width:4px;border-radius:10px}
+.plate-desktop .phone img{aspect-ratio:3/2;object-fit:cover;object-position:top}
+.plate-desktop .phone:nth-child(1){--turn:-10deg;left:37%;top:38%}
+.plate-desktop .phone:nth-child(2){--turn:5deg;left:57%;top:49%}
+.plate-desktop .phone:nth-child(3){--turn:11deg;left:62%;top:68%}
+.screens-desktop figure{flex-basis:clamp(240px,43vw,500px)}
+.screens-desktop .shot img{aspect-ratio:3/2}
+@media(max-width:750px){
+ .plate-desktop{min-height:clamp(245px,60vw,410px)}
+ .plate-desktop .phone{width:min(63%,410px)}
+}
