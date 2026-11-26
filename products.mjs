@@ -42,7 +42,7 @@ export const products = [
     introduction: 'Save the slide, diagram, or equation straight from the video and skip copying it into a notebook. Type or dictate a study note on the same screen, then revisit it in your library.',
     icon: 'icon.png',
     screenshotLayout: 'desktop',
-    extensionZip: 'ScreenNotes-1.7.1.zip',
+    extensionZip: 'ScreenNotes-1.8.0.zip',
     preview: ['capture', 'lecture-map', 'review'],
     screenshots: [
       ['capture', 'Capture a frame', 'ScreenNotes capture editor with a video frame, crop handles, and a study note field', 1200, 900],
@@ -53,7 +53,7 @@ export const products = [
       ['review', 'Full-screen review', 'A saved lecture screenshot open beside its notes and annotation tools', 1440, 900],
     ],
     features: [
-      ['Capture without leaving YouTube', 'With the lecture tab focused, press Shift+S to capture the full frame or Shift+U to crop an area. Add a topic, tags, or a note and save it right there. Built-in Whisper can turn speech into headings and nested points offline.'],
+      ['Capture without leaving YouTube', 'With the lecture tab focused, press Shift+S to capture the full frame or Shift+U to crop an area. Add a topic, tags, or a note and save it right there. Built-in Whisper shows a live draft and formats speech into headings and nested points offline.'],
       ['Find it by playlist, topic, or chapter', 'Browse video folders in playback order, use the lecture map to filter captures, or open YouTube at the original timestamp.'],
       ['Review with active recall', 'Add questions to captures and reveal the answers in a full-screen study session. Mark up screenshots or revisit earlier versions as the lecture board changes.'],
     ],
